@@ -86,3 +86,46 @@ def test_function_header():
 
 def test_function_header_docstring_yoksa_none():
     assert function_header("def f():\n    return 1\n") is None
+
+
+# --- kanonik bosluklar (OCR bosluk hatalarina dayaniklilik) ---------------
+
+import pytest  # noqa: E402
+
+from tez.normalize import canonical_spacing  # noqa: E402
+
+
+@pytest.mark.parametrize("src, want", [
+    ("x=-1\n", "x = -1\n"),
+    ("f(a ,b ,c = 1 , *args,**kw)\n", "f(a, b, c=1, *args, **kw)\n"),
+    ("def f(a:int=1, b = 2, *, c:Dict[str,int]=None)->int:\n    pass\n",
+     "def f(a: int = 1, b=2, *, c: Dict[str, int] = None) -> int:\n    pass\n"),
+    ("y = a[1:-1] + a[ :: -1] + a[i+1 :] + a[:, 0]\n",
+     "y = a[1:-1] + a[::-1] + a[i + 1:] + a[:, 0]\n"),
+    ("d = { 'a' : 1, **e }\n", "d = {'a': 1, **e}\n"),
+    ("z = lambda x,y=2 : x+y\n", "z = lambda x, y=2: x + y\n"),
+    ("@ app.route( '/' )\ndef f(): pass\n", "@app.route('/')\ndef f(): pass\n"),
+    ("from ..a import b\n", "from ..a import b\n"),
+    ("if not(x) : return -1\n", "if not (x): return -1\n"),
+    ("n = 1e-5 + 0x1e-5 + .5\n", "n = 1e-5 + 0x1e - 5 + .5\n"),
+    ("foo(a)[0] . bar (1) . baz\n", "foo(a)[0].bar(1).baz\n"),
+    ("a=b if c else-d\n", "a = b if c else -d\n"),
+])
+def test_kanonik_bosluk_ornekleri(src, want):
+    assert canonical_spacing(src) == want
+
+
+def test_kanonik_bosluk_metinlere_ve_girintiye_dokunmaz():
+    code = ("def f(a):\n    s = 'a ,b'  +f\"{a , b}\"\n    t = '''x ,\n  y'''\n"
+            "    return g(a,\n             b)  \n")
+    out = canonical_spacing(code)
+    assert out == ("def f(a):\n    s = 'a ,b' + f\"{a , b}\"\n    t = '''x ,\n  y'''\n"
+                   "    return g(a,\n             b)\n")
+    assert ast.dump(ast.parse(out)) == ast.dump(ast.parse(code))
+
+
+def test_kanonik_bosluk_ocr_hatasini_geri_alir():
+    temiz = "def f(d, k):\n    return d.get(k, None) or [x * 2 for x in d[k:]]\n"
+    bozuk = "def f(d,k):\n    return d.get (k,None)or[x*2 for x in d[k :]]\n"
+    assert canonical_spacing(bozuk) == canonical_spacing(temiz)
+    assert canonical_spacing(canonical_spacing(temiz)) == canonical_spacing(temiz)
