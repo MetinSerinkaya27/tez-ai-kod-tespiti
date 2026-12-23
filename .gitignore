@@ -12,3 +12,6 @@ mobile/ios/
 CLAUDE.md
 .claude/
 runs/
+mobile/assets/model/
+mobile/assets/ocr/
+mobile/test/fixtures/

@@ -537,6 +537,19 @@ def quantize_onnx(in_path: str | Path, out_path: str | Path) -> Path:
     return Path(out_path)
 
 
+def float16_onnx(in_path: str | Path, out_path: str | Path) -> Path:
+    """Agirliklari FP16'ya cevirir. Boyut yariya iner, olasiliklar neredeyse degismez.
+
+    Dinamik int8 bu modelde val AUC'yi 0.931'den 0.90'a dusurdu; telefonda bu kullanilir.
+    """
+    import onnx
+    from onnxconverter_common import float16
+
+    model = float16.convert_float_to_float16(onnx.load(str(in_path)), keep_io_types=True)
+    onnx.save(model, str(out_path))
+    return Path(out_path)
+
+
 def onnx_logits(onnx_path: str | Path, batch: dict[str, torch.Tensor]) -> np.ndarray:
     """onnxruntime (CPU) ile logits hesaplar."""
     import onnxruntime as ort

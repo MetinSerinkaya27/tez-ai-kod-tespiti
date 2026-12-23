@@ -2,6 +2,7 @@ import math
 
 import pytest
 
+from tez.feature_labels import FEATURE_LABELS
 from tez.features import FEATURE_NAMES, extract_features, features_frame
 
 ORNEK = '''def f(a, b=1):
@@ -14,6 +15,10 @@ ORNEK = '''def f(a, b=1):
     s = 'x' + "y"
     return out
 '''
+
+
+def test_her_ozelligin_turkce_adi_var():
+    assert set(FEATURE_LABELS) == set(FEATURE_NAMES)
 
 
 def test_isimler_benzersiz_ve_sirali():
