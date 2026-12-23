@@ -127,6 +127,15 @@ def per_source_metrics(recs: list[dict], probs: np.ndarray, thr: float) -> dict:
     return out
 
 
+def per_lang_metrics(recs: list[dict], probs: np.ndarray, thr: float) -> dict:
+    """Dil basina metrikler (cok dilli veri, 'lang' alani); alan yoksa bos sozluk."""
+    if not any("lang" in r for r in recs):
+        return {}
+    y = np.array([r["label"] for r in recs])
+    lang = np.array([r.get("lang", "?") for r in recs])
+    return {g: compute_metrics(y[lang == g], probs[lang == g], thr) for g in sorted(set(lang))}
+
+
 def main() -> None:
     args = parse_args()
     sys.stdout.reconfigure(errors="replace")
@@ -249,6 +258,7 @@ def main() -> None:
     results = {
         "config": cfg, "val": val_metrics, "test": test_metrics,
         "test_per_source": per_source_metrics(test, p_test, thr),
+        "test_per_lang": per_lang_metrics(test, p_test, thr),
         "truncated": {"train": tr_cut, "val": va_cut, "test": te_cut},
         "n": {"train": len(train), "val": len(val), "test": len(test)},
         "timing": {"train_sec": train_sec, "train_samples_per_sec": n_seen / train_sec,
@@ -257,8 +267,13 @@ def main() -> None:
     }
     with open(out_dir / "test_predictions.jsonl", "w", encoding="utf-8") as f:
         for r, p in zip(test, p_test):
-            f.write(json.dumps({"id": r["id"], "label": r["label"], "source": r["source"], "prob": float(p)}) + "\n")
+            row = {"id": r["id"], "label": r["label"], "source": r["source"], "prob": float(p)}
+            if "lang" in r:
+                row["lang"] = r["lang"]
+            f.write(json.dumps(row) + "\n")
     plot_curves(history, out_dir / "training_curve.png")
+    for g, m in results["test_per_lang"].items():
+        print(f"  {g:<11} n={m['n']:>5} roc_auc={m['roc_auc']:.4f} f1={m['f1']:.4f} acc={m['accuracy']:.4f}")
 
     if args.lime_n:
         lime_out = []
