@@ -1,0 +1,339 @@
+{
+ "aciklama": "Egitim bolmesinde (train) sozcuksel stil ozellikleri; scripts/17_stil_referans.py uretir.",
+ "n_insan": 10996,
+ "n_ai": 10996,
+ "esik_insan": 0.42,
+ "esik_ai": 0.58,
+ "ozellikler": [
+  {
+   "ad": "satir_sayisi",
+   "etiket": "Kod uzunluğu (dolu satır)",
+   "tur": "sayi",
+   "auc": 0.3202,
+   "auc_val": 0.3283,
+   "insan": {
+    "q25": 9.0,
+    "medyan": 15.0,
+    "q75": 23.0,
+    "ort": 17.9498,
+    "var_payi": 1.0
+   },
+   "ai": {
+    "q25": 7.0,
+    "medyan": 10.0,
+    "q75": 14.0,
+    "ort": 11.6953,
+    "var_payi": 1.0
+   },
+   "kesimler": [
+    6.0,
+    7.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0,
+    17.0,
+    21.0,
+    28.0
+   ],
+   "ai_payi": [
+    0.7299,
+    0.7344,
+    0.589,
+    0.5788,
+    0.5721,
+    0.551,
+    0.4842,
+    0.4024,
+    0.3097,
+    0.1747
+   ]
+  },
+  {
+   "ad": "satir_uzunlugu_max",
+   "etiket": "En uzun satır (karakter)",
+   "tur": "sayi",
+   "auc": 0.4246,
+   "auc_val": 0.456,
+   "insan": {
+    "q25": 60.0,
+    "medyan": 73.0,
+    "q75": 87.0,
+    "ort": 75.5413,
+    "var_payi": 1.0
+   },
+   "ai": {
+    "q25": 50.0,
+    "medyan": 66.0,
+    "q75": 84.0,
+    "ort": 70.1948,
+    "var_payi": 1.0
+   },
+   "kesimler": [
+    41.0,
+    51.0,
+    58.0,
+    65.0,
+    71.0,
+    75.0,
+    81.0,
+    91.0,
+    106.0
+   ],
+   "ai_payi": [
+    0.613,
+    0.6427,
+    0.6052,
+    0.5616,
+    0.4534,
+    0.3535,
+    0.3599,
+    0.4682,
+    0.476,
+    0.4663
+   ]
+  },
+  {
+   "ad": "girinti_derinligi_max",
+   "etiket": "En derin girinti seviyesi",
+   "tur": "sayi",
+   "auc": 0.4603,
+   "auc_val": 0.4624,
+   "insan": {
+    "q25": 2.0,
+    "medyan": 3.0,
+    "q75": 3.0,
+    "ort": 2.7048,
+    "var_payi": 1.0
+   },
+   "ai": {
+    "q25": 2.0,
+    "medyan": 2.0,
+    "q75": 3.0,
+    "ort": 2.5313,
+    "var_payi": 1.0
+   },
+   "kesimler": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "ai_payi": [
+    0.5,
+    0.5677,
+    0.506,
+    0.4873,
+    0.4514
+   ]
+  },
+  {
+   "ad": "ad_uzunlugu_ort",
+   "etiket": "Ortalama ad uzunluğu (karakter)",
+   "tur": "ondalik",
+   "auc": 0.4427,
+   "auc_val": 0.4481,
+   "insan": {
+    "q25": 6.0476,
+    "medyan": 7.3684,
+    "q75": 8.913,
+    "ort": 7.5431,
+    "var_payi": 1.0
+   },
+   "ai": {
+    "q25": 5.6,
+    "medyan": 6.9412,
+    "q75": 8.4,
+    "ort": 7.0863,
+    "var_payi": 1.0
+   },
+   "kesimler": [
+    4.25,
+    5.4375,
+    6.117647,
+    6.65,
+    7.166667,
+    7.666667,
+    8.3125,
+    9.1,
+    10.277273
+   ],
+   "ai_payi": [
+    0.5464,
+    0.5929,
+    0.5487,
+    0.5195,
+    0.5025,
+    0.5057,
+    0.4713,
+    0.4514,
+    0.4519,
+    0.4092
+   ]
+  },
+  {
+   "ad": "ad_cesitliligi",
+   "etiket": "Ad çeşitliliği (farklı / toplam ad)",
+   "tur": "oran",
+   "auc": 0.5632,
+   "auc_val": 0.5768,
+   "insan": {
+    "q25": 0.3571,
+    "medyan": 0.4393,
+    "q75": 0.5263,
+    "ort": 0.4448,
+    "var_payi": 1.0
+   },
+   "ai": {
+    "q25": 0.3704,
+    "medyan": 0.4706,
+    "q75": 0.5769,
+    "ort": 0.4765,
+    "var_payi": 1.0
+   },
+   "kesimler": [
+    0.288462,
+    0.342105,
+    0.382353,
+    0.418919,
+    0.454545,
+    0.490418,
+    0.529412,
+    0.575758,
+    0.64
+   ],
+   "ai_payi": [
+    0.5057,
+    0.4473,
+    0.4422,
+    0.433,
+    0.4315,
+    0.4616,
+    0.4792,
+    0.541,
+    0.5725,
+    0.6886
+   ]
+  },
+  {
+   "ad": "tip_ipucu_var",
+   "etiket": "Tip belirtme (a: int, -> str)",
+   "tur": "ikili",
+   "auc": 0.4564,
+   "auc_val": 0.5008,
+   "insan": {
+    "q25": 0.0,
+    "medyan": 0.0,
+    "q75": 0.0,
+    "ort": 0.1476,
+    "var_payi": 0.1476
+   },
+   "ai": {
+    "q25": 0.0,
+    "medyan": 0.0,
+    "q75": 0.0,
+    "ort": 0.0605,
+    "var_payi": 0.0605
+   },
+   "kesimler": [
+    0.0,
+    1.0
+   ],
+   "ai_payi": [
+    0.5,
+    0.5243,
+    0.2908
+   ]
+  },
+  {
+   "ad": "fstring_var",
+   "etiket": "f-string kullanımı",
+   "tur": "ikili",
+   "auc": 0.5587,
+   "auc_val": 0.5771,
+   "insan": {
+    "q25": 0.0,
+    "medyan": 0.0,
+    "q75": 0.0,
+    "ort": 0.0578,
+    "var_payi": 0.0578
+   },
+   "ai": {
+    "q25": 0.0,
+    "medyan": 0.0,
+    "q75": 0.0,
+    "ort": 0.1752,
+    "var_payi": 0.1752
+   },
+   "kesimler": [
+    0.0,
+    1.0
+   ],
+   "ai_payi": [
+    0.5,
+    0.4668,
+    0.7517
+   ]
+  },
+  {
+   "ad": "eski_bicimlendirme_var",
+   "etiket": "Eski biçimlendirme (% veya .format)",
+   "tur": "ikili",
+   "auc": 0.4136,
+   "auc_val": 0.3894,
+   "insan": {
+    "q25": 0.0,
+    "medyan": 0.0,
+    "q75": 0.0,
+    "ort": 0.1941,
+    "var_payi": 0.1941
+   },
+   "ai": {
+    "q25": 0.0,
+    "medyan": 0.0,
+    "q75": 0.0,
+    "ort": 0.0212,
+    "var_payi": 0.0212
+   },
+   "kesimler": [
+    0.0,
+    1.0
+   ],
+   "ai_payi": [
+    0.5,
+    0.5484,
+    0.0988
+   ]
+  },
+  {
+   "ad": "is_none_var",
+   "etiket": "is None kontrolü",
+   "tur": "ikili",
+   "auc": 0.4576,
+   "auc_val": 0.4821,
+   "insan": {
+    "q25": 0.0,
+    "medyan": 0.0,
+    "q75": 0.0,
+    "ort": 0.1682,
+    "var_payi": 0.1682
+   },
+   "ai": {
+    "q25": 0.0,
+    "medyan": 0.0,
+    "q75": 0.0,
+    "ort": 0.0833,
+    "var_payi": 0.0833
+   },
+   "kesimler": [
+    0.0,
+    1.0
+   ],
+   "ai_payi": [
+    0.5,
+    0.5243,
+    0.3314
+   ]
+  }
+ ]
+}
